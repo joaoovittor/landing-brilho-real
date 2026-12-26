@@ -100,3 +100,81 @@ if ("IntersectionObserver" in window) {
 
 const currentYear = document.querySelector("#current-year");
 if (currentYear) currentYear.textContent = String(new Date().getFullYear());
+
+const serviceDetails = {
+  polimento: {
+    name: "Polimento Técnico",
+    description: "Uma correção cuidadosa da pintura para reduzir marcas, riscos superficiais e hologramas. O processo é definido após inspeção da lataria e devolve profundidade e brilho ao veículo.",
+    duration: "De 1 a 2 dias",
+    durability: "Brilho preservado por até 6 meses, com os cuidados recomendados",
+  },
+  vitrificacao: {
+    name: "Vitrificação Cerâmica",
+    description: "Aplicação profissional de uma camada protetora cerâmica sobre a pintura, com brilho intenso, toque liso e maior resistência à ação do sol, da chuva e de contaminantes.",
+    duration: "De 1 a 2 dias",
+    durability: "Até 3 anos, conforme produto e manutenção",
+  },
+  higienizacao: {
+    name: "Higienização Interna",
+    description: "Limpeza profunda dos bancos, carpetes e áreas de contato, com tratamento específico para cada material. Ajuda a remover sujeiras, odores e a recuperar o aspecto do interior.",
+    duration: "De 6 a 8 horas",
+    durability: "Depende do uso e dos cuidados de manutenção do interior",
+  },
+  lavagem: {
+    name: "Lavagem Detalhada",
+    description: "Limpeza minuciosa e segura da carroceria, rodas e detalhes, usando técnicas e produtos adequados para minimizar riscos e realçar o acabamento.",
+    duration: "De 2 a 4 horas",
+    durability: "Resultado imediato; manutenção recomendada conforme o uso",
+  },
+};
+
+const serviceModal = document.querySelector(".service-modal");
+const aboutModal = document.querySelector(".about-modal");
+const serviceWhatsApp = serviceModal?.querySelector(".modal-cta");
+const whatsappNumber = "31984519234";
+
+function showModal(modal) {
+  if (!modal || modal.open) return;
+  modal.showModal();
+  document.body.classList.add("modal-open");
+}
+
+function hideModal(modal) {
+  if (!modal?.open) return;
+  modal.close();
+  if (!document.querySelector("dialog[open]")) {
+    document.body.classList.remove("modal-open");
+  }
+}
+
+document.querySelectorAll("[data-service]").forEach((card) => {
+  card.addEventListener("click", () => {
+    const details = serviceDetails[card.dataset.service];
+    if (!details || !serviceModal || !serviceWhatsApp) return;
+
+    serviceModal.querySelector("#service-modal-title").textContent = details.name;
+    serviceModal.querySelector(".modal-description").textContent = details.description;
+    serviceModal.querySelector(".modal-duration").textContent = details.duration;
+    serviceModal.querySelector(".modal-durability").textContent = details.durability;
+
+    const message = `Olá, gostaria de solicitar um orçamento para ${details.name}.`;
+    serviceWhatsApp.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    showModal(serviceModal);
+  });
+});
+
+document.querySelector("[data-open-about]")?.addEventListener("click", () => {
+  showModal(aboutModal);
+});
+
+document.querySelectorAll(".site-modal").forEach((modal) => {
+  modal.querySelector(".modal-close")?.addEventListener("click", () => hideModal(modal));
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) hideModal(modal);
+  });
+  modal.addEventListener("close", () => {
+    if (!document.querySelector("dialog[open]")) {
+      document.body.classList.remove("modal-open");
+    }
+  });
+});
