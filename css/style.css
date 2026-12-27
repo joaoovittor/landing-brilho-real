@@ -1360,18 +1360,29 @@ img.info-icon {
   }
 
   .results-intro h2 {
-    font-size: 28px;
+    font-size: 32px;
   }
 
   .results-intro > p {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .results-intro .button {
-    min-height: 44px;
-    margin-top: 22px;
-    padding-inline: 16px;
-    font-size: 12px;
+    min-height: 48px;
+    margin-top: 24px;
+    padding-inline: 18px;
+    font-size: 14px;
+  }
+
+  .results-intro > p {
+    font-size: 17px;
+  }
+
+  .results-intro .button {
+    min-height: 48px;
+    margin-top: 24px;
+    padding-inline: 18px;
+    font-size: 14px;
   }
 
   .results-intro > p {
@@ -1608,7 +1619,18 @@ img.info-icon {
   }
 
   .results-intro h2 {
-    font-size: 28px;
+    font-size: 32px;
+  }
+
+  .results-intro > p {
+    font-size: 17px;
+  }
+
+  .results-intro .button {
+    min-height: 48px;
+    margin-top: 24px;
+    padding-inline: 18px;
+    font-size: 14px;
   }
 
   .results-grid {
@@ -1655,7 +1677,7 @@ img.info-icon {
   }
 
   .results-intro h2 {
-    font-size: 19px;
+    font-size: 32px;
   }
 
   .hero-layout {
