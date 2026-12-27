@@ -27,7 +27,9 @@ if (menuToggle && navigation) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key !== "Escape") return;
+    closeMenu();
+    document.querySelectorAll("dialog[open]").forEach((modal) => hideModal(modal));
   });
 }
 
