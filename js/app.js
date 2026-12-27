@@ -153,7 +153,7 @@ function showModal(modal) {
   document.body.style.setProperty("--modal-scrollbar-compensation", `${scrollbarWidth}px`);
   document.body.classList.add("modal-open");
   animateModal(modal, [
-    { opacity: 0, transform: "translate(-50%, -47%) scale(0.98)" },
+    { opacity: 0, transform: "translate(-50%, -50%) scale(1)" },
     { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
   ]);
 }
@@ -163,7 +163,7 @@ function hideModal(modal) {
   modal.classList.add("is-closing");
   animateModal(modal, [
     { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
-    { opacity: 0, transform: "translate(-50%, -47%) scale(0.98)" },
+    { opacity: 0, transform: "translate(-50%, -50%) scale(1)" },
   ], () => {
     modal.close();
     modal.classList.remove("is-closing");
