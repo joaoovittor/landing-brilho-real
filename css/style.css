@@ -1583,6 +1583,34 @@ img.info-icon {
   }
 }
 
+@media (max-width: 675px) {
+  .results-layout {
+    display: block;
+  }
+
+  .results-intro {
+    margin-bottom: 24px;
+  }
+
+  .results-screen-break {
+    display: block;
+  }
+
+  .results-intro h2 {
+    font-size: 19px;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .result-image {
+    height: min(58vw, 260px);
+  }
+}
+
 @media (max-width: 507px) {
   .small-screen-break {
     display: block;
