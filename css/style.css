@@ -958,6 +958,38 @@ img.info-icon {
   backdrop-filter: blur(5px);
 }
 
+.site-modal[open]::backdrop {
+  animation: modal-backdrop-in 220ms ease both;
+}
+
+.site-modal.is-closing::backdrop {
+  animation: modal-backdrop-out 220ms ease both;
+}
+
+@keyframes modal-backdrop-in {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0);
+  }
+
+  to {
+    background-color: rgba(0, 0, 0, 0.76);
+    backdrop-filter: blur(5px);
+  }
+}
+
+@keyframes modal-backdrop-out {
+  from {
+    background-color: rgba(0, 0, 0, 0.76);
+    backdrop-filter: blur(5px);
+  }
+
+  to {
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0);
+  }
+}
+
 .modal-close {
   position: absolute;
   top: 17px;
@@ -1069,6 +1101,12 @@ img.info-icon {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.modal-image-error {
+  margin-top: 14px;
+  color: #ff737c;
+  font-size: 13px;
 }
 
 .modal-cta,
@@ -1591,6 +1629,10 @@ img.info-icon {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .site-modal::backdrop {
+    animation-duration: 0.01ms !important;
   }
 
   [data-reveal] {

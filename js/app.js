@@ -141,54 +141,153 @@ const serviceModal = document.querySelector(".service-modal");
 const aboutModal = document.querySelector(".about-modal");
 const serviceWhatsApp = serviceModal?.querySelector(".modal-cta");
 const whatsappNumber = "31984519234";
+const serviceImageCache = new Map();
+const modalAnimations = new WeakMap();
+let serviceRequestId = 0;
 
 function showModal(modal) {
   if (!modal || modal.open) return;
+  modal.classList.remove("is-closing");
   modal.showModal();
   document.body.classList.add("modal-open");
+  animateModal(modal, [
+    { opacity: 0, transform: "translate(-50%, -47%) scale(0.98)" },
+    { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
+  ]);
 }
 
 function hideModal(modal) {
-  if (!modal?.open) return;
-  modal.close();
+  if (!modal?.open || modal.classList.contains("is-closing")) return;
+  modal.classList.add("is-closing");
+  animateModal(modal, [
+    { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
+    { opacity: 0, transform: "translate(-50%, -47%) scale(0.98)" },
+  ], () => {
+    modal.close();
+    modal.classList.remove("is-closing");
+    syncModalBodyLock();
+  });
+}
+
+function syncModalBodyLock() {
   if (!document.querySelector("dialog[open]")) {
     document.body.classList.remove("modal-open");
   }
 }
 
+function animateModal(modal, keyframes, onFinish = () => {}) {
+  modalAnimations.get(modal)?.cancel();
+  const animation = modal.animate(keyframes, {
+    duration: reducedMotion.matches ? 0 : 220,
+    easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    fill: "both",
+  });
+  modalAnimations.set(modal, animation);
+  animation.addEventListener("finish", () => {
+    if (modalAnimations.get(modal) !== animation) return;
+    modalAnimations.delete(modal);
+    onFinish();
+    animation.cancel();
+  }, { once: true });
+}
+
+function preloadServiceImage(source) {
+  let image = serviceImageCache.get(source);
+  if (!image || (image.complete && image.naturalWidth === 0)) {
+    image = new Image();
+    image.decoding = "async";
+    image.src = source;
+    serviceImageCache.set(source, image);
+  }
+  return image;
+}
+
+function loadServiceImage(source) {
+  const image = preloadServiceImage(source);
+
+  if (image.complete) {
+    if (image.naturalWidth === 0) {
+      return Promise.reject(new Error(`Could not load service image: ${source}`));
+    }
+    return image.decode();
+  }
+
+  return new Promise((resolve, reject) => {
+    image.addEventListener("load", () => {
+      image.decode().then(resolve, reject);
+    }, { once: true });
+    image.addEventListener("error", () => {
+      reject(new Error(`Could not load service image: ${source}`));
+    }, { once: true });
+  });
+}
+
 document.querySelectorAll("[data-service]").forEach((card) => {
-  card.addEventListener("click", () => {
-    const details = serviceDetails[card.dataset.service];
+  const details = serviceDetails[card.dataset.service];
+  if (!details) return;
+
+  const preload = () => preloadServiceImage(details.image);
+  card.addEventListener("pointerenter", preload);
+  card.addEventListener("focus", preload);
+  card.addEventListener("click", async () => {
     if (!details || !serviceModal || !serviceWhatsApp) return;
 
+    const requestId = ++serviceRequestId;
     serviceModal.querySelector("#service-modal-title").textContent = details.name;
     serviceModal.querySelector(".modal-description").textContent = details.description;
     serviceModal.querySelector(".modal-duration").textContent = details.duration;
     serviceModal.querySelector(".modal-durability").textContent = details.durability;
     const resultFigure = serviceModal.querySelector(".modal-result");
     const resultImage = serviceModal.querySelector(".modal-result-image");
+    const imageError = serviceModal.querySelector(".modal-image-error");
+    resultFigure.hidden = true;
+    imageError.hidden = true;
+
+    const message = `Olá, quero solicitar um serviço: ${details.name}.`;
+    serviceWhatsApp.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    try {
+      await loadServiceImage(details.image);
+    } catch (error) {
+      if (requestId !== serviceRequestId) return;
+      serviceImageCache.delete(details.image);
+      console.error(`Falha ao carregar a imagem de ${details.name}.`, error);
+      imageError.textContent = "Não foi possível carregar a imagem de comparação. Tente novamente mais tarde.";
+      imageError.hidden = false;
+      showModal(serviceModal);
+      return;
+    }
+
+    if (requestId !== serviceRequestId) return;
     resultImage.src = details.image;
     resultImage.alt = `Antes e depois de ${details.name.toLowerCase()}`;
     resultFigure.hidden = false;
-
-    const message = `Olá, gostaria de solicitar um orçamento para ${details.name}.`;
-    serviceWhatsApp.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     showModal(serviceModal);
   });
 });
 
 document.querySelector("[data-open-about]")?.addEventListener("click", () => {
+  serviceRequestId += 1;
   showModal(aboutModal);
 });
 
 document.querySelectorAll(".site-modal").forEach((modal) => {
   modal.querySelector(".modal-close")?.addEventListener("click", () => hideModal(modal));
   modal.addEventListener("click", (event) => {
-    if (event.target === modal) hideModal(modal);
+    if (event.target !== modal) return;
+    const bounds = modal.getBoundingClientRect();
+    const clickedOutside = event.clientX < bounds.left
+      || event.clientX > bounds.right
+      || event.clientY < bounds.top
+      || event.clientY > bounds.bottom;
+    if (clickedOutside) hideModal(modal);
+  });
+  modal.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    hideModal(modal);
   });
   modal.addEventListener("close", () => {
-    if (!document.querySelector("dialog[open]")) {
-      document.body.classList.remove("modal-open");
-    }
+    modal.classList.remove("is-closing");
+    syncModalBodyLock();
   });
 });
