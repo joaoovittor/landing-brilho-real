@@ -325,6 +325,10 @@ h3 {
   display: none;
 }
 
+.results-screen-break {
+  display: none;
+}
+
 .hero-content > p {
   max-width: 440px;
   margin-top: 16px;
@@ -1569,6 +1573,19 @@ img.info-icon {
 @media (max-width: 507px) {
   .small-screen-break {
     display: block;
+  }
+
+  .results-layout {
+    grid-template-columns: minmax(145px, 0.95fr) repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .results-screen-break {
+    display: block;
+  }
+
+  .results-intro h2 {
+    font-size: 19px;
   }
 
   .hero-layout {
