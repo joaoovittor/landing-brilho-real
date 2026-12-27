@@ -1565,7 +1565,7 @@ img.info-icon {
   }
 }
 
-@media (max-width: 505px) {
+@media (max-width: 507px) {
   .small-screen-break {
     display: block;
   }
