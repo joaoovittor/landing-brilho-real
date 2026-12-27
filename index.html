@@ -19,9 +19,6 @@
           <img src="img/icon/escudo.png" alt="" class="brand-mark">
           <span class="brand-name">BRILHO<span>REAL</span></span>
         </a>
-        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="primary-navigation" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
         <nav class="primary-navigation" id="primary-navigation" aria-label="Navegação principal">
           <a href="#servicos">Serviços</a>
           <a href="#resultados">Antes e Depois</a>
@@ -29,23 +26,32 @@
           <a href="#avaliacoes">Avaliações</a>
           <a href="#duvidas">Dúvidas</a>
           <a href="#sobre">Sobre Nós</a>
-          <a class="button button-small nav-cta" href="https://wa.me/31984519234?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">
-            <img src="img/icon/whatsapp.png" alt=""> Orçamento: WhatsApp
-          </a>
         </nav>
+        <div class="header-actions">
+          <a class="button button-small nav-cta" href="https://wa.me/31984519234?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Orçamento pelo WhatsApp">
+            <img src="img/icon/whatsapp.png" alt=""><span>Orçamento: WhatsApp</span>
+          </a>
+          <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="primary-navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
     </header>
 
     <main>
       <section class="hero" id="inicio">
-        <div class="hero-image" role="img" aria-label="Carro esportivo preto em estúdio de detalhamento com iluminação LED"></div>
-        <div class="hero-content container">
-          <span class="eyebrow">Polimento <i></i> Vitrificação <i></i> Higienização</span>
-          <h1>Seu carro com brilho de zero quilômetro e <span>proteção máxima.</span></h1>
-          <p>Detalhamento automotivo premium e proteção de pintura em Ponte Nova e região.</p>
-          <a class="button" href="https://wa.me/31984519234?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20para%20meu%20carro." target="_blank" rel="noopener noreferrer">
-            <img src="img/icon/whatsapp.png" alt=""> Solicitar Orçamento pelo WhatsApp <span aria-hidden="true">→</span>
-          </a>
+        <div class="hero-layout container">
+          <div class="hero-content">
+            <span class="eyebrow">Polimento <i></i> Vitrificação <i></i> Higienização</span>
+            <h1>Seu carro com brilho de zero quilômetro e <span>proteção máxima.</span></h1>
+            <p>Detalhamento automotivo premium e proteção de pintura em Ponte Nova e região.</p>
+            <a class="button" href="https://wa.me/31984519234?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20para%20meu%20carro." target="_blank" rel="noopener noreferrer">
+              <img src="img/icon/whatsapp.png" alt=""> <span class="hero-cta-label">Solicitar Orçamento <span>pelo WhatsApp</span></span> <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="hero-visual">
+            <img src="img/BMW%20Preto%20no%20Showroom%20Brilho%20Real.png" alt="Carro esportivo preto em estúdio de detalhamento com iluminação LED">
+          </div>
         </div>
         <a class="hero-next" href="#servicos" aria-label="Conheça nossos serviços">↓</a>
       </section>
@@ -53,7 +59,6 @@
       <section class="services-section section-pad" id="servicos">
         <div class="container">
           <div class="section-heading">
-            <span class="section-kicker">Cuidado em cada detalhe</span>
             <h2>Serviços para <span>ir além do brilho.</span></h2>
           </div>
           <div class="service-grid">
@@ -86,13 +91,10 @@
       </section>
 
       <section class="results-section section-pad" id="resultados">
-        <div class="container">
-          <div class="section-heading section-heading-row">
-            <div>
-              <span class="section-kicker">Transformações reais</span>
-              <h2>Antes e Depois — <span>Resultados Reais</span></h2>
-              <p>Veja a transformação em cada detalhe.</p>
-            </div>
+        <div class="container results-layout">
+          <div class="results-intro">
+            <h2>Antes e Depois <span>Resultados Reais</span></h2>
+            <p>Veja a transformação em cada detalhe.</p>
             <a class="button button-outline-red" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Ver mais resultados <span aria-hidden="true">→</span></a>
           </div>
           <div class="results-grid">
@@ -121,17 +123,21 @@
           <img src="img/Brilho%20Real_%20Est%C3%A9tica%20Automotiva%20Premium.png" alt="Fachada do estúdio Brilho Real em Ponte Nova">
         </div>
         <div class="studio-info">
-          <span class="section-kicker">Venha nos visitar</span>
-          <h2>Nosso <span>Estúdio</span></h2>
-          <p class="info-row"><span class="info-icon" aria-hidden="true">⌖</span><span>Ponte Nova - MG</span></p>
-          <p class="info-row"><span class="info-icon" aria-hidden="true">◷</span><span>Atendimento: Segunda a Sábado,<br>das 08h às 18h</span></p>
+          <h2>Nosso Estúdio</h2>
+          <p class="info-row">
+            <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+            <span>Ponte Nova - MG</span>
+          </p>
+          <p class="info-row">
+            <img class="info-icon" src="img/icon/relogio.png" alt="">
+            <span>Atendimento: Segunda a Sábado,<br>das 08h às 18h</span>
+          </p>
           <a class="button button-dark" href="https://maps.google.com/?q=Brilho+Real+Estetica+Automotiva+Ponte+Nova+MG" target="_blank" rel="noopener noreferrer">Ver no Google Maps <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
       <section class="about-section" id="sobre">
         <div class="about-copy">
-          <span class="section-kicker">Excelência que se vê</span>
           <h2>Paixão por carros e precisão em cada detalhe.</h2>
           <p>Na Brilho Real, unimos experiência, tecnologia e produtos de alta performance para entregar um acabamento impecável, valorizando ainda mais o seu veículo.</p>
           <button class="button" type="button" data-open-about>Conheça nosso estúdio <span aria-hidden="true">→</span></button>
@@ -144,7 +150,6 @@
       <section class="reviews-section section-pad" id="avaliacoes">
         <div class="container">
           <div class="section-heading">
-            <span class="section-kicker">Quem confia, recomenda</span>
             <h2>Avaliações de <span>Clientes</span></h2>
           </div>
           <div class="review-grid">
@@ -170,7 +175,6 @@
       <section class="faq-section section-pad" id="duvidas">
         <div class="container faq-container">
           <div class="section-heading">
-            <span class="section-kicker">Tire suas dúvidas</span>
             <h2>Perguntas <span>Frequentes</span></h2>
           </div>
           <div class="faq-list">
@@ -205,10 +209,13 @@
           <span class="map-road road-one"></span><span class="map-road road-two"></span><span class="map-road road-three"></span>
           <span class="map-marker" aria-hidden="true">●</span>
         </a>
-        <div class="footer-location"><p><span class="info-icon" aria-hidden="true">⌖</span> Ponte Nova - MG</p><p>Seu carro em boas mãos.</p></div>
+        <div class="footer-location">
+          <p><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg> Ponte Nova - MG</p>
+          <p>Seu carro em boas mãos.</p>
+        </div>
         <div class="social-links" aria-label="Redes sociais">
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
-          <a href="https://wa.me/31984519234" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">w</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="img/icon/instagram.png" alt=""></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="img/icon/facebook.png" alt=""></a>
         </div>
       </div>
       <div class="footer-bottom"><p>© <span id="current-year"></span> Brilho Real. Todos os direitos reservados.</p><a href="#inicio">Voltar ao topo ↑</a></div>
@@ -219,20 +226,23 @@
     </a>
 
     <dialog class="site-modal service-modal" aria-labelledby="service-modal-title">
-      <button class="modal-close" type="button" aria-label="Fechar modal">×</button>
-      <span class="section-kicker">Cuidado sob medida</span>
+      <button class="modal-close" type="button" aria-label="Fechar modal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
       <h2 id="service-modal-title"></h2>
       <p class="modal-description"></p>
       <div class="modal-details">
         <p><img src="img/icon/relogio.png" alt=""><span><strong>Tempo de execução</strong><span class="modal-duration"></span></span></p>
         <p><img src="img/icon/escudo.png" alt=""><span><strong>Durabilidade</strong><span class="modal-durability"></span></span></p>
       </div>
+      <figure class="modal-result" hidden>
+        <img class="modal-result-image" alt="">
+        <span class="result-label before">Antes</span>
+        <span class="result-label after">Depois</span>
+      </figure>
       <a class="button modal-cta" href="#" target="_blank" rel="noopener noreferrer"><img src="img/icon/whatsapp.png" alt=""> Solicitar Orçamento</a>
     </dialog>
 
     <dialog class="site-modal about-modal" aria-labelledby="about-modal-title">
-      <button class="modal-close" type="button" aria-label="Fechar modal">×</button>
-      <span class="section-kicker">Brilho Real</span>
+      <button class="modal-close" type="button" aria-label="Fechar modal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
       <h2 id="about-modal-title">Técnica, cuidado e resultado de verdade.</h2>
       <p>Nosso estúdio combina iluminação técnica para inspeção precisa da pintura, equipamentos profissionais e produtos de alta performance. Cada etapa é feita com atenção ao acabamento, à segurança dos materiais e às características do seu veículo.</p>
       <ul>

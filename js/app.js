@@ -113,24 +113,28 @@ const serviceDetails = {
     description: "Uma correção cuidadosa da pintura para reduzir marcas, riscos superficiais e hologramas. O processo é definido após inspeção da lataria e devolve profundidade e brilho ao veículo.",
     duration: "De 1 a 2 dias",
     durability: "Brilho preservado por até 6 meses, com os cuidados recomendados",
+    image: "img/antes-depois/Antes%20e%20Depois_%20Brilho%20Automotivo.png",
   },
   vitrificacao: {
     name: "Vitrificação Cerâmica",
     description: "Aplicação profissional de uma camada protetora cerâmica sobre a pintura, com brilho intenso, toque liso e maior resistência à ação do sol, da chuva e de contaminantes.",
     duration: "De 1 a 2 dias",
     durability: "Até 3 anos, conforme produto e manutenção",
+    image: "img/antes-depois/Comparação%20de%20Beading%20no%20Capô%20Preto.png",
   },
   higienizacao: {
     name: "Higienização Interna",
     description: "Limpeza profunda dos bancos, carpetes e áreas de contato, com tratamento específico para cada material. Ajuda a remover sujeiras, odores e a recuperar o aspecto do interior.",
     duration: "De 6 a 8 horas",
     durability: "Depende do uso e dos cuidados de manutenção do interior",
+    image: "img/antes-depois/Antes%20e%20Depois%20do%20Banco%20de%20Couro.png",
   },
   lavagem: {
     name: "Lavagem Detalhada",
     description: "Limpeza minuciosa e segura da carroceria, rodas e detalhes, usando técnicas e produtos adequados para minimizar riscos e realçar o acabamento.",
     duration: "De 2 a 4 horas",
     durability: "Resultado imediato; manutenção recomendada conforme o uso",
+    image: "img/antes-depois/Antes%20e%20depois_%20roda%20automotiva%20limpa.png",
   },
 };
 
@@ -162,6 +166,11 @@ document.querySelectorAll("[data-service]").forEach((card) => {
     serviceModal.querySelector(".modal-description").textContent = details.description;
     serviceModal.querySelector(".modal-duration").textContent = details.duration;
     serviceModal.querySelector(".modal-durability").textContent = details.durability;
+    const resultFigure = serviceModal.querySelector(".modal-result");
+    const resultImage = serviceModal.querySelector(".modal-result-image");
+    resultImage.src = details.image;
+    resultImage.alt = `Antes e depois de ${details.name.toLowerCase()}`;
+    resultFigure.hidden = false;
 
     const message = `Olá, gostaria de solicitar um orçamento para ${details.name}.`;
     serviceWhatsApp.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
