@@ -1360,7 +1360,18 @@ img.info-icon {
   }
 
   .results-intro h2 {
-    font-size: 19px;
+    font-size: 28px;
+  }
+
+  .results-intro > p {
+    font-size: 15px;
+  }
+
+  .results-intro .button {
+    min-height: 44px;
+    margin-top: 22px;
+    padding-inline: 16px;
+    font-size: 12px;
   }
 
   .results-intro > p {
@@ -1597,7 +1608,7 @@ img.info-icon {
   }
 
   .results-intro h2 {
-    font-size: 19px;
+    font-size: 28px;
   }
 
   .results-grid {
