@@ -19,6 +19,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 86px;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -32,6 +33,7 @@ body {
 
 body.modal-open {
   overflow: hidden;
+  padding-right: var(--modal-scrollbar-compensation, 0px);
 }
 
 button,

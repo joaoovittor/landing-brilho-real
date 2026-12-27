@@ -149,6 +149,8 @@ function showModal(modal) {
   if (!modal || modal.open) return;
   modal.classList.remove("is-closing");
   modal.showModal();
+  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+  document.body.style.setProperty("--modal-scrollbar-compensation", `${scrollbarWidth}px`);
   document.body.classList.add("modal-open");
   animateModal(modal, [
     { opacity: 0, transform: "translate(-50%, -47%) scale(0.98)" },
@@ -172,6 +174,7 @@ function hideModal(modal) {
 function syncModalBodyLock() {
   if (!document.querySelector("dialog[open]")) {
     document.body.classList.remove("modal-open");
+    document.body.style.removeProperty("--modal-scrollbar-compensation");
   }
 }
 
