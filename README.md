@@ -1,42 +1,54 @@
-# 🚘 Brilho Real — Estética Automotiva & Vitrificação
+# Brilho Real — Estética Automotiva Premium
 
-Página de captura de clientes para estúdio automotivo em Ponte Nova (MG), feita com foco em velocidade, navegação intuitiva e orçamento rápido pelo WhatsApp.
+Landing page para o estúdio Brilho Real, em Ponte Nova (MG), com foco em apresentar os serviços de detalhamento automotivo e facilitar pedidos de orçamento pelo WhatsApp.
 
-🔗 **[Veja o site publicado](https://vercel.app)**
+## Recursos
 
----
+- Layout responsivo com navegação mobile acessível por teclado.
+- Cards de serviço com detalhes, comparativo de imagens e mensagem personalizada no WhatsApp.
+- Seções de resultados, estúdio, avaliações e perguntas frequentes.
+- Imagens WebP com variantes responsivas, carregamento adiado abaixo da primeira tela e prioridade para a imagem principal.
+- Animações de entrada e respeito à preferência por movimento reduzido.
 
-## 🎯 Propósito
+## Tecnologias e organização
 
-Terceiro projeto do meu portfólio Front-End (`@vitordevstudio`), pensado para estúdios de detalhamento que buscam mostrar provas visuais reais e gerar orçamentos imediatos.
+- HTML semântico, CSS moderno e JavaScript ES Modules nativo, sem dependências de runtime.
+- `css/style.css` importa os módulos de estilos (`base.css`, `sections.css`, `overlays.css` e `responsive.css`).
+- `css/style.min.css` é a folha agrupada e minificada carregada pela página.
+- `js/app.js` importa os módulos de navegação, FAQ, animações de scroll e modais.
+- Fotografias e avatares otimizados ficam em `img/`; as imagens de serviço dos modais ficam em `img/antes-depois/`.
 
-## ✨ Seções e Recursos
+## Executar localmente
 
-- **Menu Fixo:** Links rápidos e botão direto para orçamento no WhatsApp.
-- **Destaque Principal:** Chamada forte e foto de veículo em estúdio com luzes LED.
-- **Serviços Interativos:** Cards para Polimento Técnico, Vitrificação Cerâmica, Higienização Interna e Lavagem Detalhada que abrem um modal com prazos e link personalizado do WhatsApp.
-- **Antes e Depois:** Comparação visual de correção de pintura e limpeza de couro.
-- **Localização e Horários:** Fachada, horários de atendimento em Ponte Nova e botão para o Google Maps.
-- **Sobre o Estúdio:** Apresentação dos diferenciais e atendimento especializado.
-- **Depoimentos:** Avaliações ilustrativas de clientes (trocar por relatos autorizados em produção).
-- **Dúvidas Frequentes:** Acordeão interativo que abre uma resposta por vez.
-- **Rodapé Completo:** Mapa clicável, contatos e ícone flutuante do WhatsApp.
+Sirva o projeto por HTTP para que o navegador carregue os módulos JavaScript:
 
-## 🛠️ Tecnologias
+```powershell
+py -m http.server 8000
+```
 
-- **HTML5 e CSS3:** Estrutura semântica, variáveis de cor, Grid, Flexbox e layout responsivo.
-- **JavaScript:** Controle dos modais dinâmicos, menu mobile, acordeão do FAQ e animações suaves.
+Abra `http://localhost:8000`. Também é possível usar a extensão Live Server do VS Code. Não abra o HTML diretamente por `file://`.
 
-## 🎨 Paleta de Cores
+## Atualizar o CSS de produção
 
-- **Preto Estúdio:** `#0D0D0F` (Fundo principal)
-- **Grafite Escuro:** `#141417` (Cards e seções)
-- **Vermelho Vibrante:** `#FF1E27` (Botões, ícones e destaques)
-- **Branco:** `#FFFFFF` (Textos e contraste)
+Após editar os módulos CSS, regenere o arquivo minificado com Node.js:
 
-## ✒️ Créditos dos Ícones
+```powershell
+node scripts/build-css.mjs
+```
 
-Os ícones lineares utilizados no projeto foram obtidos via [Flaticon](https://flaticon.com) com atribuição aos respectivos autores:
+O comando não instala dependências; ele agrupa os arquivos importados por `css/style.css` e atualiza `css/style.min.css`.
+
+## Identidade visual
+
+- Fundo: `#0D0D0F`
+- Superfícies: `#141417`
+- Destaque: `#FF1E27`
+- Texto secundário: `#A1A1AA`
+- Tipografia: Plus Jakarta Sans e Inter, servidas pelo Google Fonts.
+
+## Créditos dos ícones
+
+Os ícones lineares utilizados no projeto foram obtidos via [Flaticon](https://flaticon.com), com atribuição aos respectivos autores:
 
 - Ícones por [kornkun](https://flaticon.com), via Flaticon.
 - Ícones por [Ferdinand](https://flaticon.com), via Flaticon.
@@ -45,16 +57,8 @@ Os ícones lineares utilizados no projeto foram obtidos via [Flaticon](https://f
 - Ícones por [Magnific](https://flaticon.com), via Flaticon.
 - Ícones por [Chanut](https://flaticon.com), via Flaticon.
 
-## 🚀 Execução Local
-
-```bash
-git clone https://github.com/joaoovittor/landing-brilho-real
-cd landing-estetica-automotiva
-```
-
-Abra a pasta usando a extensão **Live Server** no VS Code para carregar os módulos corretamente.
-
 ---
 
-Criado por **[João Vitor]** — _Desenvolvedor Front-End Freelancer_  
+Criado por **[João Vitor]** — _Desenvolvedor Front-End Freelancer_
+
 [LinkedIn](https://www.linkedin.com/in/joaoovittor/) | [WhatsApp](https://wa.me/31984519234)
